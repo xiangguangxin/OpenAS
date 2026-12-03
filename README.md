@@ -158,6 +158,7 @@ React、动效、视频、Neon、Azure 等支持的专项可通过任务的 `cap
 | --- | --- |
 | 客户演示、环境预检、隔离工作区与交付报告 | [客户接入与演示](docs/customer-demo.md) |
 | 阶段执行、任务图、检查点与失败恢复 | [工作流指南](plugins/openas/workflows/README.md) |
+| AI 当前操作、MCP 调用、技能注入与 Token 记录 | [实时活动与运行审计](docs/agent-observability.md) |
 | 浏览器、GitHub、文档检索与桌面工具接入 | [MCP 集成总览](plugins/openas/integrations/README.md) · [配置与验收](plugins/openas/integrations/QUICKSTART.md) |
 | 经验保存、审查、复用与技能演进 | [项目记忆](plugins/openas/memory/README.md) · [学习生命周期](plugins/openas/memory/learning.md) |
 | 客户端支持、语言约定与升级 | [兼容说明](docs/compatibility.md) · [双语维护](docs/bilingual.md) · [CHANGELOG](CHANGELOG.md) |
@@ -316,6 +317,7 @@ Explicit task `capabilities` select supported specialist methods; see [routing](
 | --- | --- |
 | Customer demos, preflight, isolated workspaces, delivery reports | [Customer readiness](docs/customer-demo.md) |
 | Stages, task graphs, checkpoints, recovery | [Workflow guide](plugins/openas/workflows/README.en.md) |
+| Current AI activity, MCP calls, injected skills and token records | [Activity and runtime audit](docs/agent-observability.en.md) |
 | Browser, GitHub, documentation, desktop integrations | [MCP overview](plugins/openas/integrations/README.en.md) · [configuration and acceptance](plugins/openas/integrations/QUICKSTART.en.md) |
 | Reviewed knowledge, reuse, skill evolution | [Project memory](plugins/openas/memory/README.en.md) · [learning lifecycle](plugins/openas/memory/learning.en.md) |
 | Client support, languages, upgrades | [Compatibility](docs/compatibility.en.md) · [bilingual maintenance](docs/bilingual.md) · [changelog](CHANGELOG.md) |

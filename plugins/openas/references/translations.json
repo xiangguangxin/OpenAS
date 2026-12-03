@@ -448,8 +448,8 @@
     {
       "source": "workflows/README.md",
       "target": "workflows/README.en.md",
-      "source_sha256": "3d6f3ec52210d28c16a634b40fe30431396071ed74607eaf8c7f2fee5165d62e",
-      "target_sha256": "bc2a1830c23a00f44b95a1eb26d4e6e160e6f9a75e22fdada82749b87c1ddda3"
+      "source_sha256": "ab637a60b768f4b801d2d8af370ae64c4781b5cbdb997414347d139103cbcb85",
+      "target_sha256": "66ab1711c9e4ad613f08abdc10eca4bec297900873a1eb783c166fea0c8b6054"
     },
     {
       "source": "skills/agent-experience/SKILL.md",

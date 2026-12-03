@@ -49,6 +49,12 @@ handoff.json holds current context, and acceptance.json separates machine checks
 
 graph-runner.py validates dependencies before clients start and executes nodes sequentially with actual upstream results. Failures block dependents while independent nodes may continue; user interruption prevents further starts. There is no concurrent scheduling. Explicit graph --resume validates the plan, workspace and completed-node evidence, recovers interrupted nodes and advances downstream. See the [skill directory](../plugins/openas/skills) and [workflow guide](../plugins/openas/workflows/README.en.md).
 
+## Live activity and audit
+
+Python workflows project host stages/checks and built-in Codex JSON execution events into `activity-events.jsonl`, producing `activity.html` and `audit.json`. One journal supports both live observation and retrospective review, linked from the existing receipt. Model plans, client events and host observations have distinct provenance; reasoning is not collected. This layer does not replace checkpoint validation, acceptance or client access control.
+
+Current coverage includes MCP metadata, patch paths, host-injected skills and reported usage. File-read auditing, sensitive-access decisions, pricing and policy enforcement are not implemented. See [activity and runtime audit](agent-observability.en.md) for coverage, unknown states and extension contracts.
+
 ## Shared claim and evidence constraints
 
 The [shared policy](../plugins/openas/references/evidence-policy.en.md) is authoritative for project-owned roles/skills. Python role requests embed its body; the JS template directs the host to read it. References do not imply automatic loading by arbitrary hosts. Resource fingerprints include the policy, and old checkpoints still require current object/rule checks. This is a behavioral constraint; existing executor gates do not authenticate arbitrary evidence semantics.

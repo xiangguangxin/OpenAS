@@ -48,6 +48,7 @@ Automated checks cover only the criteria mapped to those checks. Review semantic
 <h2>Task</h2><pre>{escape(str(state.get('task', {}).get('requirement', '')))}</pre>
 <h2>Acceptance</h2><table><tr><th>ID</th><th>Criterion</th><th>Status</th><th>Host exit codes</th></tr>{rows}</table>
 <h2>Failure / blocker</h2><pre>{failure}</pre>
+<p><a href="activity.html">Live activity and audit / 实时活动与审计</a> · <a href="audit.json">Audit JSON</a></p>
 <p><a href="state.json">State</a> · <a href="acceptance.json">Acceptance evidence</a> ·
 <a href="handoff.json">Handoff</a> · <a href="events.jsonl">Event timeline</a></p>
 <p>Local receipt. Inspect source and logs before sharing; this report is not a native desktop E2E certificate.</p></html>'''

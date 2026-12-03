@@ -38,6 +38,9 @@ POLICY_SPEC.loader.exec_module(POLICY)
 REPORT_SPEC = importlib.util.spec_from_file_location('openas_reporting', Path(__file__).with_name('reporting.py'))
 REPORTING = importlib.util.module_from_spec(REPORT_SPEC)
 REPORT_SPEC.loader.exec_module(REPORTING)
+ACTIVITY_SPEC = importlib.util.spec_from_file_location('openas_observability', Path(__file__).with_name('observability.py'))
+ACTIVITY_MODULE = importlib.util.module_from_spec(ACTIVITY_SPEC)
+ACTIVITY_SPEC.loader.exec_module(ACTIVITY_MODULE)
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'properties': {
     'verdict': {'type': 'string', 'enum': ['complete', 'approve', 'needs_fix', 'pass', 'fail']},
     'summary': {'type': 'string'}, 'findings': {'type': 'array', 'items': {'type': 'string'}},
@@ -248,6 +251,7 @@ class Runner:
             self.memory_context = []
             self.memory_read_warning = 'Project memory could not be read; inspect the memory store'
         self._event_seq = None
+        self._activity = None
         self.resuming, self._cursor = resume, 0
         self._restart_requested = restart_stages
         resources = self.resource_fingerprint()
@@ -344,10 +348,18 @@ class Runner:
             stream.flush()
             os.fsync(stream.fileno())
         self._event_seq += 1
+        self.activity.host(event_type, data)
+
+    @property
+    def activity(self):
+        # Initialize only under the run lock, after checkpoint validation.
+        if self._activity is None:
+            self._activity = ACTIVITY_MODULE.Activity(self.output, self.workspace)
+        return self._activity
 
     @staticmethod
     def resource_fingerprint():
-        files = [Path(__file__).resolve(), *(Path(__file__).with_name(name) for name in ('research_design.py', 'learning_cycle.py', 'agent_backend.py', 'reporting.py', 'workflow_policy.py'))]
+        files = [Path(__file__).resolve(), *(Path(__file__).with_name(name) for name in ('research_design.py', 'learning_cycle.py', 'agent_backend.py', 'reporting.py', 'workflow_policy.py', 'observability.py'))]
         for folder in ('agents', 'references', 'skills'):
             files.extend(p for p in (ROOT/folder).rglob('*')
                          if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc')
@@ -529,7 +541,7 @@ class Runner:
             schema_file=schema_file, result_file=prefix.with_suffix('.result.json'),
             stdout_file=prefix.with_suffix('.stdout.log'), stderr_file=prefix.with_suffix('.stderr.log'),
             search_mode=('live' if self.task['research_mode'] == 'live' else 'disabled') if design_route else None,
-            execution_events=design_route)
+            execution_events=design_route or type(self.backend) is BACKENDS.CodexBackend)
         try:
             self.backend.validate(request)
             invocation = self.backend.prepare(request)
@@ -542,8 +554,18 @@ class Runner:
                  'result_file': str(prefix.with_suffix('.result.json'))}
         self.state['history'].append(entry)
         self.write_state()
+        selected = list(self.rigor_plan['skills']) if self.rigor_plan else []
+        if design_route:
+            selected.extend(DESIGN.SKILLS.get(phase, ()))
+        for skill in dict.fromkeys(selected):
+            path = ROOT/'skills'/skill/'SKILL.md'
+            self.activity.record('skill.loaded', phase=phase, invocation=str(seq), skill=skill,
+                                 sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                                 meaning='injected_into_prompt')
         try:
-            execution = self.backend.run(invocation, execute)
+            with self.activity.follow(request.stdout_file, str(seq), phase,
+                                      enabled=type(self.backend) is BACKENDS.CodexBackend):
+                execution = self.backend.run(invocation, execute)
         except BACKENDS.BackendError as exc:
             raise HarnessError(str(exc), exc.kind) from exc
         if (type(getattr(execution, 'exit_code', None)) is not int
@@ -876,7 +898,9 @@ def main():
         ok = runner.run()
         print(json.dumps({'done':ok, 'status':runner.state['status'], 'state':str(runner.output/'state.json'),
                           'acceptance':runner.state['acceptance_summary'], 'memory':runner.state['memory_status'],
-                          'report':str(runner.output/'report.html')}, ensure_ascii=False))
+                          'report':str(runner.output/'report.html'),
+                          'activity':str(runner.output/'activity.html'),
+                          'audit':str(runner.output/'audit.json')}, ensure_ascii=False))
         return 0 if ok else 1
     except (HarnessError, OSError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
