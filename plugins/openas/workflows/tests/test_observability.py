@@ -159,6 +159,14 @@ class ActivityTests(unittest.TestCase):
         self.assertIsNone(self.audit()['tokens']['total_tokens'])
         self.assertFalse(self.audit()['invocations']['other']['native_events'])
 
+    def test_unicode_path_separators_do_not_split_jsonl_records(self):
+        observer = self.observer()
+        path = 'src/unicode\u2028separator\u0085.cpp'
+        self.send(observer, 'item.completed', item={'id': 'patch', 'type': 'file_change',
+                                                  'changes': [{'path': path}], 'status': 'completed'})
+        restored = m.Activity(self.output, self.root)
+        self.assertEqual(restored.summary()['operations'][0]['paths'], [path])
+
     def test_interruption_drains_final_stream_and_preserves_incomplete_usage(self):
         stdout = self.root/'interrupted'
         with self.assertRaises(h.HarnessError):

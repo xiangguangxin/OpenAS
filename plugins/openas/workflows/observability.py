@@ -49,7 +49,8 @@ class Activity:
         if path.exists():
             # Preserve the exact terminator: universal-newline translation would
             # turn a truncated CRLF ending in bare CR into an apparently valid LF.
-            for line in path.read_bytes().decode('utf-8').splitlines(keepends=True):
+            for raw_line in path.read_bytes().splitlines(keepends=True):
+                line = raw_line.decode('utf-8')
                 event = json.loads(line)
                 if (not line.endswith('\n') or not isinstance(event, dict)
                         or set(event) != {'version', 'seq', 'time', 'type', 'source', 'data'}
