@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add live activity and runtime audit pages to Python workflows using host and streamed Codex JSON events, with MCP call summaries, injected-skill hashes, patch paths and per-invocation token usage.
+- Preserve unknown file-read/sensitive-access coverage, exclude command and tool payloads from the new projection, reconcile unfinished operations and retain usage across resume without fabricating history.
+- Document telemetry boundaries and future policy integration in Chinese and English; test live child-process observation, payload exclusion, malformed streams, interruption and replay.
+
 - Reorganize the bilingual README around client setup, task selection, risk-based workflow, optional specialists, and advanced documentation.
 - Add repo-scoped Codex installation, integrity/native-discovery checks and client-specific invocation examples; retain existing language and section entry anchors.
 - Align bilingual/compatibility navigation notes with the current Chinese-first homepage and restore the MIT badge color.

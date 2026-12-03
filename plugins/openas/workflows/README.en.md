@@ -91,6 +91,14 @@ node workflows/tests/agent-team.test.mjs
 
 These use fixtures/mocks and do not establish real-client behavior. The JS file itself is a host template requiring injected functions, not an executable Agent SDK.
 
+## Live activity and runtime audit
+
+Open the run's `activity.html` directly or through `report.html` to inspect observed roles/stages, active tools and elapsed time, MCP summaries, injected skills, reported tokens and the event timeline. It reloads every two seconds while running and remains available afterward. Structured records are `audit.json` and `activity-events.jsonl`.
+
+Built-in Codex stages now always request `--json`; original process logs remain intact. The new projection excludes command text, tool arguments/results, messages and reasoning. Other backends expose host telemetry only. Skill injection does not prove compliance. File reads and sensitive access remain `not_observed` / `not_evaluated`; missing tokens are null and cost is not calculated. Model-reported plan counts are not overall progress percentages.
+
+See [activity and runtime audit](https://github.com/xiangguangxin/OpenAS/blob/main/docs/agent-observability.en.md) for coverage, recovery, event provenance and future governance work. Standalone Claude plugins, JS hosts, Praxis and subsequent learning are outside this feature. Authorization and acceptance rules do not change.
+
 ## Event log
 
 Each workflow run appends `events.jsonl` in its output directory, with one UTF-8 JSON object per line. Graph workflows produce logs in each node's output directory, without a graph-wide aggregate log. No extra flag is required.

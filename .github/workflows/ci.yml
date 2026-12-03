@@ -62,6 +62,8 @@ jobs:
           python-version: "3.10"
       - name: Portable locks and timeout cancellation
         run: python -m unittest discover -s plugins/openas/workflows/tests -p test_portable_runtime.py -v
+      - name: Activity streaming and audit projection
+        run: python -m unittest discover -s plugins/openas/workflows/tests -p test_observability.py -v
       - name: Memory, graph recovery, skills installation and workspace preparation
         run: python -m unittest discover -s plugins/openas/workflows/tests -p test_customer_workflows.py -v
       - name: Customer demo API and independent acceptance

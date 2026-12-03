@@ -88,6 +88,14 @@ artifacts 目录在任务开始时必须不存在，不能包含或覆盖 scope 
 
 0.3.0 起快照为每个文件保存 `sha256`、`type` 和 POSIX `mode`，因此 chmod 变化也会触发范围或验收修改检查；旧记录格式及迁移见 OpenAS 仓库的 docs/compatibility.md。
 
+## 实时活动与运行审计
+
+运行时打开输出目录的 `activity.html`，或从 `report.html` 进入，查看最近观测到的阶段、角色和活动工具、持续时间、MCP 汇总、已注入技能、已报告 Token 及事件时间线。页面运行中每两秒刷新，结束后保留为报告；机器可读数据为 `audit.json` 和 `activity-events.jsonl`。
+
+内置 Codex 阶段现在均启用 `--json`，原有进程输出仍保存在日志中。新报告不复制命令正文、工具参数/结果、消息或内部推理。其他后端只有宿主观测；Skills 表示实际注入，不表示已正确使用。文件读取和敏感访问未全面采集，分别显示 `not_observed` / `not_evaluated`；缺失 Token 是 null，费用未计算。计划计数标为模型报告，不代表整体完成率。
+
+详细范围、恢复行为、事件来源与后续治理设计见[实时活动与运行审计](https://github.com/xiangguangxin/OpenAS/blob/main/docs/agent-observability.md)。该功能不覆盖独立 Claude 插件、JS 宿主、Praxis 和后续学习，不改变授权或验收规则。
+
 ## 事件日志
 
 每次工作流运行会在输出目录追加 `events.jsonl`，每行是一个 UTF-8 JSON 对象。图工作流的日志位于各节点输出目录，不提供图级汇总日志。无需额外参数。
