@@ -47,7 +47,9 @@ class Activity:
         if path.is_symlink():
             raise ValueError('Activity journal must not be a symlink')
         if path.exists():
-            for line in path.read_text(encoding='utf-8').splitlines(keepends=True):
+            # Preserve the exact terminator: universal-newline translation would
+            # turn a truncated CRLF ending in bare CR into an apparently valid LF.
+            for line in path.read_bytes().decode('utf-8').splitlines(keepends=True):
                 event = json.loads(line)
                 if (not line.endswith('\n') or not isinstance(event, dict)
                         or set(event) != {'version', 'seq', 'time', 'type', 'source', 'data'}
@@ -62,7 +64,7 @@ class Activity:
         event = {'version': 1, 'seq': len(self.events) + 1,
                  'time': datetime.now(timezone.utc).isoformat(),
                  'type': kind, 'source': source, 'data': data}
-        with (self.output/'activity-events.jsonl').open('a', encoding='utf-8') as stream:
+        with (self.output/'activity-events.jsonl').open('a', encoding='utf-8', newline='\n') as stream:
             stream.write(json.dumps(event, ensure_ascii=False) + '\n')
             stream.flush()
             os.fsync(stream.fileno())

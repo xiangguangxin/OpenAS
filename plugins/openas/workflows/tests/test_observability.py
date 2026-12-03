@@ -141,6 +141,17 @@ class ActivityTests(unittest.TestCase):
         self.assertNotIn('<script>alert(1)</script>', page)
         self.assertIn('&lt;script&gt;', page)
 
+    def test_crlf_journal_requires_complete_terminator_on_every_platform(self):
+        path = self.output/'activity-events.jsonl'
+        crlf = path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+        path.write_bytes(crlf)
+        self.assertEqual(m.Activity(self.output, self.root).summary()['status'], 'running')
+        for truncated in (crlf[:-1], crlf[:-2]):
+            path.write_bytes(truncated)
+            with self.assertRaises(ValueError):
+                m.Activity(self.output, self.root)
+            self.assertEqual(path.read_bytes(), truncated)
+
     def test_unsupported_backend_does_not_parse_or_invent_client_usage(self):
         stdout = self.root/'unsupported'
         with self.activity.follow(stdout, 'other', 'review', False):
