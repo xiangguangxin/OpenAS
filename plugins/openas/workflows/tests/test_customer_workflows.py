@@ -158,7 +158,11 @@ class CustomerWorkflowTests(unittest.TestCase):
 
     def test_installer_preserves_resources_and_refuses_local_edit_overwrite(self):
         result = installer.install(self.workspace)
-        self.assertEqual(len(result['skills']), 72)
+        self.assertEqual(len(result['skills']), 78)
+        self.assertIn('openas-esl-modeling', result['skills'])
+        esl = self.workspace/'.agents/openas/skills/esl-rtl-correlation'
+        self.assertTrue((esl/'scripts/compare_trace.py').is_file())
+        self.assertTrue((esl/'examples/model.csv').is_file())
         wrapper = self.workspace/'.agents/skills/openas-bug-fix/SKILL.md'
         self.assertIn('name: openas-bug-fix', wrapper.read_text())
         self.assertTrue((wrapper.parent/'../../openas/skills/bug-fix/SKILL.md').resolve().is_file())

@@ -4,8 +4,8 @@
     {
       "source": "README.md",
       "target": "README.en.md",
-      "source_sha256": "56e0c4e3782c67f7f691785ff27c1399190bb1678ee74e53211656b4a8c280eb",
-      "target_sha256": "9e5b0546739850991f1d35c2d122e48923c1a8683dcf6ee32be6bb25c363c4a2"
+      "source_sha256": "fa7dfe9258fe292c36b46913165cd28f9fab4b690c800c83fbfaac36f0bd677b",
+      "target_sha256": "2454b7741197c4abbba7209e4ea6dda5d7599a3433861487638208aa8bb519fb"
     },
     {
       "source": "agents/cto.md",
@@ -436,8 +436,8 @@
     {
       "source": "skills/workflow-routing/SKILL.md",
       "target": "skills/workflow-routing/SKILL.en.md",
-      "source_sha256": "b350e7823fb28424745a8e059ded879e7632cdbc0df71a555290734b7785ec9a",
-      "target_sha256": "c3f08299fe4fc8595a7314e5e476768a6201de8307acfeebd63b10d215fd6723"
+      "source_sha256": "b920e047b300dede4e1f8323d669f92b7dada32962b809cddc1845d0eb4a7bcf",
+      "target_sha256": "9584cf6af3ff120495572e70ceca2bc5b03a53ed5f85732d2f1e6bf5f38b03b1"
     },
     {
       "source": "skills/writing-plans/SKILL.md",
@@ -594,6 +594,42 @@
       "target": "skills/azure-messaging/SKILL.en.md",
       "source_sha256": "c16bf3ee37a0dd5a86ed47234bad7b9fa311575a9d13d9fea266da4d1a17bdf6",
       "target_sha256": "90026aa6f0b2d50d4051768640245f93325cc85a4ca962ab94f9bcd93a149e09"
+    },
+    {
+      "source": "skills/esl-gem5/SKILL.md",
+      "target": "skills/esl-gem5/SKILL.en.md",
+      "source_sha256": "21a3cb090d211bbbec4eadab19a650c46e4ef2ce2b6a1bb0378f7046256892a5",
+      "target_sha256": "93a5e679be8f1c6f1c42c522ced027e9895e2ba99de89c4a325dccaf62154756"
+    },
+    {
+      "source": "skills/esl-interconnect/SKILL.md",
+      "target": "skills/esl-interconnect/SKILL.en.md",
+      "source_sha256": "1ca4655f0080d742eb716c430eb8fc63a1a8f1b661e4d1cbebcd0f6a04fe4f0c",
+      "target_sha256": "66e8e79691d3a487406f09db28399b336d4b6a793ac7ee68366e9c51a6459d9b"
+    },
+    {
+      "source": "skills/esl-modeling/SKILL.md",
+      "target": "skills/esl-modeling/SKILL.en.md",
+      "source_sha256": "26c6daeaa4deb04b9631f04b23a02a1ce69c06b0d63b80b65e339cd46eb663cb",
+      "target_sha256": "3906d7f78943165efafce3c81857ad0170199134a194703719ff996b5a7d4c0c"
+    },
+    {
+      "source": "skills/esl-performance/SKILL.md",
+      "target": "skills/esl-performance/SKILL.en.md",
+      "source_sha256": "5c9d0512c5deba3be9afa673ced50ea307ef5c03512031578f5aa85f77670bfa",
+      "target_sha256": "2fb724fabc90f290d35e207db895c68281c798990bde5523b780f6d959153cc3"
+    },
+    {
+      "source": "skills/esl-rtl-correlation/SKILL.md",
+      "target": "skills/esl-rtl-correlation/SKILL.en.md",
+      "source_sha256": "f95447fddb677011a4f845f4e59073beffd29bea35b90a9ed3c2845af84ef9ec",
+      "target_sha256": "a18905a5c1698101f50f303db34b478522436621c92fca3e57e1f7ab00754d24"
+    },
+    {
+      "source": "skills/esl-systemc-tlm/SKILL.md",
+      "target": "skills/esl-systemc-tlm/SKILL.en.md",
+      "source_sha256": "9a3ff24f04e678bbd052430fd27694925cc5147afd5e4d29eb450304453d2060",
+      "target_sha256": "21f9741a7703618aab4548feaeac3b105bf363d8e51ab705ee4f2a8c829ab7e7"
     }
   ]
 }

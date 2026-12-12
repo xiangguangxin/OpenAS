@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add six opt-in bilingual ESL skills for model scoping, SystemC/TLM, gem5, interconnects, RTL event correlation and performance experiments.
+- Include a read-only Python CSV comparator and a synthetic shared-output arbitration example. Default routing stays unchanged.
+
 - Add live activity and runtime audit pages to Python workflows using host and streamed Codex JSON events, with MCP call summaries, injected-skill hashes, patch paths and per-invocation token usage.
 - Preserve unknown file-read/sensitive-access coverage, exclude command and tool payloads from the new projection, reconcile unfinished operations and retain usage across resume without fabricating history.
 - Document telemetry boundaries and future policy integration in Chinese and English; test live child-process observation, payload exclusion, malformed streams, interruption and replay.

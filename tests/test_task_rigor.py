@@ -50,6 +50,19 @@ class RoutingTests(unittest.TestCase):
         self.assertNotIn('neon-postgres', baseline['skills'])
         self.assertNotIn('remotion-render', baseline['skills'])
 
+    def test_esl_skills_are_individually_opt_in_and_composable(self):
+        names = ['esl-modeling', 'esl-systemc-tlm', 'esl-gem5', 'esl-interconnect',
+                 'esl-rtl-correlation', 'esl-performance']
+        baseline = policy.plan(profile())
+        self.assertTrue(set(names).isdisjoint(baseline['skills']))
+        for name in names:
+            result = policy.plan(profile(capabilities=[name]))
+            self.assertEqual(result['skills'], baseline['skills'] + [name])
+        task = profile('bugfix', risk_factors=['concurrency'], capabilities=names[2:5])
+        plan = policy.plan(task)
+        self.assertEqual(plan['skills'][-3:], names[2:5])
+        self.assertEqual((plan['tier'], plan['workflow']), ('heavy', 'repair'))
+
     def test_capability_validation_and_deduplication(self):
         for value in (None, 'react', ['unknown'], ['react', 'react'], [None], [{}]):
             with self.subTest(value=value), self.assertRaises(ValueError):

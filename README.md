@@ -10,7 +10,7 @@
 
 [![CI](https://github.com/xiangguangxin/OpenAS/actions/workflows/ci.yml/badge.svg)](https://github.com/xiangguangxin/OpenAS/actions/workflows/ci.yml)
 [![Agents](https://img.shields.io/badge/Agents-12-2563eb)](plugins/openas/agents)
-[![Skills](https://img.shields.io/badge/Skills-72-7c3aed)](plugins/openas/skills)
+[![Skills](https://img.shields.io/badge/Skills-78-7c3aed)](plugins/openas/skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669)](LICENSE)
 
 **简体中文** · [English](#english)
@@ -21,7 +21,7 @@
 
 OpenAS 是面向 **Claude Code / Codex** 的可组合 Agent 与 Skill 工具集。它把需求澄清、决策、开发、调试、评审和验收组织成可复用的方法，帮助你在已有项目中按任务选择技能，并保留可追溯的交付证据。
 
-**12 个角色 · 72 个技能 · 按需组合 · 中英文共用同一套技能。** 独立桌面/浏览器执行引擎由 [Praxis](https://github.com/xiangguangxin/Praxis) 维护；OpenAS 提供工程方法、角色、技能与可选工作流。
+**12 个角色 · 78 个技能 · 按需组合 · 中英文共用同一套技能。** 独立桌面/浏览器执行引擎由 [Praxis](https://github.com/xiangguangxin/Praxis) 维护；OpenAS 提供工程方法、角色、技能与可选工作流。
 
 <a id="安装与集成"></a>
 <a id="运行方式"></a>
@@ -140,6 +140,7 @@ Skill 提供工作方法，实际工具与操作范围由客户端和任务授�
 
 | 场景 | 入口 | 使用条件与详细文档 |
 | --- | --- | --- |
+| ESL 建模与性能分析 | [esl-modeling](plugins/openas/skills/esl-modeling/SKILL.md) · [6 个技能与示例](docs/esl-modeling.md) | 从硬件规格到 SystemC、gem5、互连竞争、RTL 对齐和性能实验 |
 | React 组件与交互动效 | [react-composition](plugins/openas/skills/react-composition/SKILL.md) · [interaction-design](plugins/openas/skills/interaction-design/SKILL.md) | 已有 React 项目或明确界面任务，保留现有设计系统 |
 | 视频或静帧导出 | [remotion-render](plugins/openas/skills/remotion-render/SKILL.md) | 已有 Remotion 项目、素材与渲染依赖 |
 | 数据库与消息服务 | [neon-postgres](plugins/openas/skills/neon-postgres/SKILL.md) · [azure-messaging](plugins/openas/skills/azure-messaging/SKILL.md) | 实际使用 Neon / Azure 的项目与对应访问条件 |
@@ -197,7 +198,7 @@ node plugins/openas/workflows/tests/agent-team.test.mjs
 
 </div>
 
-OpenAS provides **12 roles and 72 composable skills for Claude Code and Codex**. Choose methods for requirements, decisions, implementation, debugging, review, and acceptance within your existing project, retaining evidence for delivered results. Chinese and English use the same skill IDs. The standalone desktop/browser engine is maintained in [Praxis](https://github.com/xiangguangxin/Praxis).
+OpenAS provides **12 roles and 78 composable skills for Claude Code and Codex**. Choose methods for requirements, decisions, implementation, debugging, review, and acceptance within your existing project, retaining evidence for delivered results. Chinese and English use the same skill IDs. The standalone desktop/browser engine is maintained in [Praxis](https://github.com/xiangguangxin/Praxis).
 
 <a id="setup-and-integrations"></a>
 <a id="execution-modes"></a>
@@ -299,6 +300,7 @@ Activate specialists only for matching projects/tasks with their actual dependen
 
 | Scenario | Entry | Conditions and guide |
 | --- | --- | --- |
+| ESL modeling and performance | [esl-modeling](plugins/openas/skills/esl-modeling/SKILL.en.md) · [Six skills and examples](docs/esl-modeling.md#english) | Hardware specs, SystemC, gem5, contention, RTL correlation and experiments |
 | React composition and motion | [react-composition](plugins/openas/skills/react-composition/SKILL.en.md) · [interaction-design](plugins/openas/skills/interaction-design/SKILL.en.md) | Existing React or explicit UI work; preserve the design system |
 | Video/still export | [remotion-render](plugins/openas/skills/remotion-render/SKILL.en.md) | Existing Remotion project, assets, rendering dependencies |
 | Database/messaging | [neon-postgres](plugins/openas/skills/neon-postgres/SKILL.en.md) · [azure-messaging](plugins/openas/skills/azure-messaging/SKILL.en.md) | Actual Neon/Azure use and appropriate access |

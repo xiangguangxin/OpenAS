@@ -1,6 +1,6 @@
 # Skill 方法接入 / Skill method integration
 
-中文与 English 使用同一套 72 个技能。新增 6 个入口，另外 4 项能力融入现有技能。上游不作为子模块或默认依赖。
+本页记录 v0.25.0 引入的方法。当前技能见[完整索引](skills.en.md)，ESL 建模见[专项指南](esl-modeling.md)。新增 6 个入口，另外 4 项能力融入现有技能。上游不作为子模块或默认依赖。
 
 | 候选 / Candidate | OpenAS 落点 / Entry | 处理 / Integration |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ python3 plugins/openas/workflows/task_router.py --task plugins/openas/workflows/
 python3 plugins/openas/skills/security-review/scripts/check_audit.py plugins/openas/skills/security-review/references/audit-example.json
 ```
 
-专项 `capabilities` 接受 decision-mapping/task-slicing/spec/research/security-audit/react/animation/video/neon/azure-messaging。未设置时保留默认组合，未知或重复项报错。该字段不改变风险等级、执行路线、角色或权限，也不安装工具；实际范围和风险仍必须正确填写。直接执行 Codex 任务还需现有 requirement/acceptance/checks/acceptance_checks 字段；仅规划请求不要启动执行器。
+本批专项 `capabilities` 包括 decision-mapping/task-slicing/spec/research/security-audit/react/animation/video/neon/azure-messaging。未设置时保留默认组合，未知或重复项报错。该字段不改变风险等级、执行路线、角色或权限，也不安装工具；实际范围和风险仍必须正确填写。直接执行 Codex 任务还需现有 requirement/acceptance/checks/acceptance_checks 字段；仅规划请求不要启动执行器。
 
 Use native entries on demand. Machine `capabilities` only add matching method recommendations to an existing tiered task. They never change rigor, route, roles, authorization, or tool availability. The sample is planning-only. Executing a Codex task still requires its normal requirement, acceptance, checks, and acceptance mappings. Use actual scope/risks; do not execute a planning-only request.
 
