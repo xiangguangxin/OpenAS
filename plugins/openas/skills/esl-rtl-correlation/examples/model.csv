@@ -1,0 +1,7 @@
+cycle,txn,event,value
+10,B.0,accept,64
+10,A.0,accept,64
+11,A.0,grant,out0
+13,B.0,grant,out0
+14,A.0,response,OK
+16,B.0,response,OK

@@ -263,6 +263,42 @@
       "activation": "conditional",
       "when": "依据源码、需求、设计与可信资料独立评审 README、指南、接口及设计文档，检查事实、完整性、图文一致性和操作可用性；用于只读文档评审，不代替文档编写、设计就绪评审或代码验收。 / Independently review documentation against code, requirements, design, and sources for accuracy, completeness"
     },
+    "esl-gem5": {
+      "owner": "developer",
+      "category": "esl",
+      "activation": "specialized",
+      "when": "开发 gem5 SimObject、跟踪 timing 请求与重试，核查 Ruby/Garnet 配置、事件调度和统计窗口。 / Extend gem5 SimObjects and trace timing retries, Ruby/Garnet wiring, scheduled events and measurement windows."
+    },
+    "esl-interconnect": {
+      "owner": "developer",
+      "category": "esl",
+      "activation": "specialized",
+      "when": "建立 AXI、DMA 或 NoC 互连竞争模型，检查轮询仲裁、FIFO、VC、credit、背压与公平性。 / Model AXI, DMA and NoC contention, round-robin arbitration, FIFOs, virtual channels, credits and fairness."
+    },
+    "esl-modeling": {
+      "owner": "cto",
+      "category": "esl",
+      "activation": "specialized",
+      "when": "从硬件规格或 RTL 提取电子系统级（ESL）模型边界、精度和验收条件，用于建模方案设计与任务分解。 / Define electronic system-level model scope, timing fidelity and acceptance criteria from hardware specifications or RTL."
+    },
+    "esl-performance": {
+      "owner": "performance-engineer",
+      "category": "esl",
+      "activation": "specialized",
+      "when": "评估 CPU、NPU 和存储层次的仿真性能，计算吞吐、带宽、利用率和 Roofline 上限，设计架构参数对照实验。 / Evaluate simulated CPU, NPU and memory performance with throughput, bandwidth, utilization, Roofline bounds and controlled parameter sweeps."
+    },
+    "esl-rtl-correlation": {
+      "owner": "verifier",
+      "category": "esl",
+      "activation": "specialized",
+      "when": "用 RTL 与 ESL 事件轨迹做逐周期对齐，定位首个分歧、事件缺失、数值错误或时序偏移。 / Correlate RTL and ESL event traces by cycle to locate the earliest divergence, missing events, value errors or timing skew."
+    },
+    "esl-systemc-tlm": {
+      "owner": "developer",
+      "category": "esl",
+      "activation": "specialized",
+      "when": "实现或检查 SystemC TLM-2.0 事务模型，排查 LT/AT 延迟、负载生命周期和时间解耦问题。 / Implement or review SystemC TLM-2.0 transport, payload lifetime, LT/AT timing and temporal decoupling."
+    },
     "executing-plans": {
       "owner": "developer",
       "category": "delivery",
@@ -577,6 +613,24 @@
     ],
     "azure-messaging": [
       "azure-messaging"
+    ],
+    "esl-modeling": [
+      "esl-modeling"
+    ],
+    "esl-systemc-tlm": [
+      "esl-systemc-tlm"
+    ],
+    "esl-gem5": [
+      "esl-gem5"
+    ],
+    "esl-interconnect": [
+      "esl-interconnect"
+    ],
+    "esl-rtl-correlation": [
+      "esl-rtl-correlation"
+    ],
+    "esl-performance": [
+      "esl-performance"
     ]
   }
 }

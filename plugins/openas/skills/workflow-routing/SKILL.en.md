@@ -49,7 +49,7 @@ Report the selected bundle, tier and reasons, actual checks, result and limits. 
 
 ## Explicit specialist selection
 
-Add `capabilities` only when needed: decision-mapping, task-slicing, spec, research, security-audit, react, animation, video, neon, azure-messaging. The registry's `specializations` maps them to skills. Omission preserves the four minimal bundles; unknown or duplicate values fail.
+Add `capabilities` only when needed: decision-mapping, task-slicing, spec, research, security-audit, react, animation, video, neon, azure-messaging, esl-gem5, esl-interconnect, esl-modeling, esl-performance, esl-rtl-correlation, esl-systemc-tlm. The registry's `specializations` maps them to skills. Omission preserves the four minimal bundles; unknown or duplicate values fail.
 
 This field only adds skill recommendations; it does not change rigor, route, roles, or authorization. Keep actual scope/risks; a specialist label cannot lower the tier. security-audit selects security-review's deep reference. Planning/research does not become implementation through this field. The Codex runner requires explicit rigor; native `/openas:<skill>` calls remain available.
 
