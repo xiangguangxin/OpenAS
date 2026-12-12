@@ -31,9 +31,11 @@ def metadata(path):
 def check_translations(root):
     """Check coverage and reviewed file pairs, not linguistic equivalence."""
     root = Path(root).resolve()
+    policy = module(root/'workflows/workflow_policy.py', 'plugin_translation_policy')
+    entries = policy.skill_entries(root)
     manifest = root/'references/translations.json'
     if not manifest.exists():
-        if any((root/'skills').glob('*/SKILL.en.md')):
+        if any(path.with_name('SKILL.en.md').is_file() for path in entries.values()):
             raise ValueError('Missing translation manifest for bilingual skills')
         return 0
     data = json.loads(manifest.read_text(encoding='utf-8'))
@@ -41,7 +43,7 @@ def check_translations(root):
         raise ValueError('Invalid translation manifest')
     expected = {
         p.relative_to(root).as_posix(): p.with_name('SKILL.en.md').relative_to(root).as_posix()
-        for p in (root/'skills').glob('*/SKILL.md')
+        for p in entries.values()
         if p.parent.name != 'reverse-engineer-anything'  # Retain vendored upstream English.
     }
     expected.update({p.relative_to(root).as_posix(): f'references/en/agents/{p.name}'
@@ -93,8 +95,7 @@ def check(root):
         raise ValueError('Invalid plugin name')
     if not re.fullmatch(r'\d+\.\d+\.\d+', manifest.get('version', '')):
         raise ValueError('Expected release version x.y.z')
-    # This package uses standard default directories only; no hidden executable hooks.
-    if set(manifest) - {'name','version','description','author','repository','keywords'}:
+    if set(manifest) - {'name','version','description','author','repository','keywords','skills'}:
         raise ValueError('Unexpected manifest fields; update checks before extending components')
     paths = list(root.rglob('*'))
     for p in paths:
@@ -102,9 +103,14 @@ def check(root):
             raise ValueError(f'Package must be self-contained; symlink: {p}')
     files = [p for p in paths if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc']
     skills = []
-    for p in sorted((root/'skills').glob('*/SKILL.md')):
+    policy = module(root/'workflows/workflow_policy.py', 'plugin_routing_gate')
+    entries = policy.skill_entries(root)
+    unregistered = {p for p in files if p.name == 'SKILL.md' and root/'skills' in p.parents} - set(entries.values())
+    if unregistered:
+        raise ValueError(f'Unregistered skill files: {sorted(p.relative_to(root).as_posix() for p in unregistered)}')
+    for name, p in entries.items():
         info = metadata(p)
-        if info['name'] != p.parent.name:
+        if info['name'] != name:
             raise ValueError(f'Skill name/directory mismatch: {p}')
         skills.append(info['name'])
     agents = []
@@ -115,7 +121,7 @@ def check(root):
         agents.append(info['name'])
     if not skills or not agents:
         raise ValueError('No skills or agents')
-    routing = module(root/'workflows/workflow_policy.py', 'plugin_routing_gate').validate_registry(root)
+    routing = policy.validate_registry(root)
     translations = check_translations(root)
     for p in files:
         if p.suffix != '.md':

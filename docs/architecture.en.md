@@ -28,6 +28,8 @@ Project state belongs only to the consumer. Memory CLI requires `--root`; the ad
 
 Roles share [project adaptation](../plugins/openas/references/project-context.en.md), discovering target stack/acceptance without another fixed configuration format. The Codex adapter passes the full conventions/task to each role; Claude roles use the team contract and the JS template carries adaptation guidance. Python/Node are script runtimes, not mandatory development languages for consumers.
 
+Place each skill in `skills/<skill-id>/` or `skills/<group>/<skill-id>/`. Declare each group directory in the plugin manifest’s `skills` field, for example `./skills/esl`. Skill IDs are unique across the plugin and match their directory names. The Codex installer and workflows use the same manifest to resolve skills. Invocation names omit the group.
+
 ## Lifecycle
 
 - Local development: load `--plugin-dir`, then `/reload-plugins`. Automatic file discovery, cache behavior, and reloadable components depend on the actual client.
@@ -37,7 +39,7 @@ Roles share [project adaptation](../plugins/openas/references/project-context.en
 
 ## Client differences
 
-Claude Code natively consumes plugin.json and `openas:` IDs. Codex does not consume this manifest; the optional adapter reads shared resources and calls an installed CLI. JS orchestration still requires host-injected agent/args/log.
+Claude Code natively consumes plugin.json and `openas:` IDs. OpenAS’s Python tooling reads the manifest to locate skill groups for Codex and uses the installed Codex CLI. JS orchestration still requires host-injected agent/args/log.
 
 Shared principles do not mean identical executors. Report structure, mock-host, real-model, and native-Claude results separately. REA MCP/engines are optional, not automatic installation steps.
 

@@ -1,6 +1,6 @@
 {
   "name": "openas",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "Open Agents & Skills: engineering roles, evidence-backed debugging, technical diagrams and project memory.",
   "author": {
     "name": "xiangguangxin"
@@ -12,5 +12,8 @@
     "debugging",
     "memory",
     "harness"
+  ],
+  "skills": [
+    "./skills/esl"
   ]
 }

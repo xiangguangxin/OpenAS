@@ -140,7 +140,7 @@ Skill 提供工作方法，实际工具与操作范围由客户端和任务授�
 
 | 场景 | 入口 | 使用条件与详细文档 |
 | --- | --- | --- |
-| ESL 建模与性能分析 | [esl-modeling](plugins/openas/skills/esl-modeling/SKILL.md) · [6 个技能与示例](docs/esl-modeling.md) | 从硬件规格到 SystemC、gem5、互连竞争、RTL 对齐和性能实验 |
+| ESL 建模与性能分析 | [esl-modeling](plugins/openas/skills/esl/esl-modeling/SKILL.md) · [6 个技能与示例](docs/esl-modeling.md) | 从硬件规格到 SystemC、gem5、互连竞争、RTL 对齐和性能实验 |
 | React 组件与交互动效 | [react-composition](plugins/openas/skills/react-composition/SKILL.md) · [interaction-design](plugins/openas/skills/interaction-design/SKILL.md) | 已有 React 项目或明确界面任务，保留现有设计系统 |
 | 视频或静帧导出 | [remotion-render](plugins/openas/skills/remotion-render/SKILL.md) | 已有 Remotion 项目、素材与渲染依赖 |
 | 数据库与消息服务 | [neon-postgres](plugins/openas/skills/neon-postgres/SKILL.md) · [azure-messaging](plugins/openas/skills/azure-messaging/SKILL.md) | 实际使用 Neon / Azure 的项目与对应访问条件 |
@@ -300,7 +300,7 @@ Activate specialists only for matching projects/tasks with their actual dependen
 
 | Scenario | Entry | Conditions and guide |
 | --- | --- | --- |
-| ESL modeling and performance | [esl-modeling](plugins/openas/skills/esl-modeling/SKILL.en.md) · [Six skills and examples](docs/esl-modeling.md#english) | Hardware specs, SystemC, gem5, contention, RTL correlation and experiments |
+| ESL modeling and performance | [esl-modeling](plugins/openas/skills/esl/esl-modeling/SKILL.en.md) · [Six skills and examples](docs/esl-modeling.md#english) | Hardware specs, SystemC, gem5, contention, RTL correlation and experiments |
 | React composition and motion | [react-composition](plugins/openas/skills/react-composition/SKILL.en.md) · [interaction-design](plugins/openas/skills/interaction-design/SKILL.en.md) | Existing React or explicit UI work; preserve the design system |
 | Video/still export | [remotion-render](plugins/openas/skills/remotion-render/SKILL.en.md) | Existing Remotion project, assets, rendering dependencies |
 | Database/messaging | [neon-postgres](plugins/openas/skills/neon-postgres/SKILL.en.md) · [azure-messaging](plugins/openas/skills/azure-messaging/SKILL.en.md) | Actual Neon/Azure use and appropriate access |

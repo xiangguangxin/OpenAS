@@ -141,7 +141,7 @@ if __name__ == '__main__': unittest.main()
             (workspace/'fixture.txt').write_text(fixture + '\n')
         before = h.snapshot(workspace)
         catalog = []
-        for skill in sorted((plugin/'skills').glob('*/SKILL.md')):
+        for skill in h.POLICY.skill_entries(plugin).values():
             header = skill.read_text().split('---', 2)[1]
             catalog.append({'path': str(skill), 'metadata': header.strip()})
         prompt = ('Select the relevant skill from the available catalog and read its SKILL.md before performing the task. '

@@ -24,10 +24,37 @@ def load_policy(root=ROOT):
     return json.loads((Path(root)/'references/task-routing.json').read_text(encoding='utf-8'), object_pairs_hook=unique_object)
 
 
+def skill_entries(root=ROOT):
+    """Resolve skill IDs from the default and manifest-declared skill directories."""
+    root = Path(root)
+    manifest = json.loads((root/'.claude-plugin/plugin.json').read_text(encoding='utf-8'),
+                          object_pairs_hook=unique_object)
+    groups = manifest.get('skills', [])
+    if isinstance(groups, str):
+        groups = [groups]
+    if (not isinstance(groups, list)
+            or any(not isinstance(group, str) or not re.fullmatch(r'\./skills/[a-z][a-z0-9-]*', group)
+                   for group in groups)
+            or len(set(groups)) != len(groups)):
+        raise ValueError('Skill groups must be unique ./skills/<group> directories')
+
+    entries = {}
+    for directory in ['skills', *groups]:
+        paths = sorted(path for path in (root/directory).glob('*/SKILL.md') if path.is_file())
+        if directory != 'skills' and not paths:
+            raise ValueError(f'Skill group is missing or empty: {directory}')
+        for path in paths:
+            name = path.parent.name
+            if name in entries:
+                raise ValueError(f'Duplicate skill ID {name}: {entries[name]} and {path}')
+            entries[name] = path
+    return dict(sorted(entries.items()))
+
+
 def validate_registry(root=ROOT):
     root = Path(root)
     policy = load_policy(root)
-    skills = {p.parent.name for p in (root/'skills').glob('*/SKILL.md')}
+    skills = set(skill_entries(root))
     roles = {p.stem for p in (root/'agents').glob('*.md')}
     if policy.get('version') != 1 or set(policy.get('bundles', {})) != {'feature', 'bugfix', 'refactor', 'documentation'}:
         raise ValueError('Routing registry requires four supported task bundles')

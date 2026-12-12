@@ -5,7 +5,7 @@ description: "建立 AXI、DMA 或 NoC 互连竞争模型，检查轮询仲裁�
 
 中文 | [English](SKILL.en.md)
 
-遵循[语言约定](../../references/language.md)、[证据规则](../../references/evidence-policy.md)和[项目约束](../../references/project-context.md)。在已授权范围内工作，只读任务只交付分析。
+遵循[语言约定](../../../references/language.md)、[证据规则](../../../references/evidence-policy.md)和[项目约束](../../../references/project-context.md)。在已授权范围内工作，只读任务只交付分析。
 
 # 互连竞争与流控
 

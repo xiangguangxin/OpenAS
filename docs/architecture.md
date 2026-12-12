@@ -28,6 +28,8 @@ OpenAS/.claude-plugin/marketplace.json
 
 角色共用 [项目适配约定](../plugins/openas/references/project-context.md)，从目标仓库发现技术栈与验收，不增加固定项目配置格式。Codex 适配器将约定全文和完整任务传给每个角色；Claude 角色通过团队契约读取它，JS 宿主模板同时携带适配指引。Python、Node 是 OpenAS 脚本各自的运行依赖，不是使用项目必须采用的开发语言。
 
+技能可放在 `skills/<技能ID>/` 或 `skills/<分组>/<技能ID>/`。在插件 manifest 的 `skills` 中声明分组路径，例如 `./skills/esl`。所有技能 ID 全局唯一，并与各自的目录名一致。Codex 安装器和工作流也按同一份清单解析技能，分组名不会出现在调用命令中。
+
 ## 生命周期
 
 - 本地开发：`--plugin-dir` 加载指定插件目录，修改后会话内 `/reload-plugins` 应用。是否自动发现保存变化、缓存提示及可热加载的组件，以实际客户端为准。
@@ -37,7 +39,7 @@ OpenAS/.claude-plugin/marketplace.json
 
 ## 客户端差异
 
-Claude Code 原生消费 plugin.json 和 `openas:` 名称。Codex 不消费该 manifest；其可选 Python 适配器显式读取同一组资源，再调用已安装的 Codex CLI。JS 编排脚本仍需要能注入 agent/args/log 的宿主。
+Claude Code 原生消费 plugin.json 和 `openas:` 名称。OpenAS 的 Python 工具读取 manifest，为 Codex 解析技能分组并调用已安装的 Codex CLI。JS 编排脚本仍需要能注入 agent/args/log 的宿主。
 
 同一团队原则不等于相同执行器：结构测试、模拟宿主测试、真实模型调用及原生 Claude 加载结果分开报告。REA 所需 MCP/分析工具为可选接入，不作为本插件的自动安装步骤。
 

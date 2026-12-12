@@ -497,16 +497,21 @@ class Runner:
         evidence_policy = (ROOT / 'references' / 'evidence-policy.md').read_text(encoding='utf-8')
         project_context = (ROOT / 'references' / 'project-context.md').read_text(encoding='utf-8')
         design_route = self.task.get('workflow') == 'research-design'
+        selected = self.rigor_plan['skills'] if self.rigor_plan else []
+        design_skills = DESIGN.SKILLS.get(phase, ()) if design_route else ()
+        skill_ids = list(dict.fromkeys([*selected, *design_skills]))
+        entries = POLICY.skill_entries(ROOT) if skill_ids else {}
+        skill_contents = {skill: entries[skill].read_bytes() for skill in skill_ids}
         domain = ''
         if self.rigor_plan:
             domain += '\nSelected task rigor and minimal methods (do not add unrequested artifacts):\n' + json.dumps(self.rigor_plan)
-            for skill in self.rigor_plan['skills']:
-                domain += '\nSelected skill ' + skill + ':\n' + (ROOT/'skills'/skill/'SKILL.md').read_text()
+            for skill in selected:
+                domain += f'\nSelected skill {skill} ({entries[skill]}):\n' + skill_contents[skill].decode('utf-8')
             if self.rigor_plan['tier'] == 'light':
                 domain += '\nLight task: implement only the bounded request. No separate design/review documents or team stages. Host checks are the completion evidence; do not claim independent review.\n'
         if design_route:
-            for skill in DESIGN.SKILLS.get(phase, ()):
-                domain += f'\nDomain skill {skill} ({ROOT / "skills" / skill / "SKILL.md"}):\n' + (ROOT/'skills'/skill/'SKILL.md').read_text(encoding='utf-8')
+            for skill in design_skills:
+                domain += f'\nDomain skill {skill} ({entries[skill]}):\n' + skill_contents[skill].decode('utf-8')
             domain += ('\nThis adapter assigns substantive research/design authorship to the writer. '
                        'Use the embedded domain skills, not merely prose editing. Actual host tools take precedence over role metadata. '
                        'In provided mode use supplied local material only, no network; label freshness limits. '
@@ -554,13 +559,9 @@ class Runner:
                  'result_file': str(prefix.with_suffix('.result.json'))}
         self.state['history'].append(entry)
         self.write_state()
-        selected = list(self.rigor_plan['skills']) if self.rigor_plan else []
-        if design_route:
-            selected.extend(DESIGN.SKILLS.get(phase, ()))
-        for skill in dict.fromkeys(selected):
-            path = ROOT/'skills'/skill/'SKILL.md'
+        for skill, content in skill_contents.items():
             self.activity.record('skill.loaded', phase=phase, invocation=str(seq), skill=skill,
-                                 sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                                 sha256=hashlib.sha256(content).hexdigest(),
                                  meaning='injected_into_prompt')
         try:
             with self.activity.follow(request.stdout_file, str(seq), phase,

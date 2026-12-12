@@ -5,7 +5,7 @@ description: "Define electronic system-level model scope, timing fidelity and ac
 
 [中文](SKILL.md) | English
 
-Follow the [language](../../references/language.md), [evidence](../../references/evidence-policy.en.md) and [project](../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
+Follow the [language](../../../references/language.md), [evidence](../../../references/evidence-policy.en.md) and [project](../../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
 
 # ESL modeling
 
