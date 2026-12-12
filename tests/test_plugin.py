@@ -49,6 +49,21 @@ class PluginTests(unittest.TestCase):
             self.assertEqual(len(inventory['agents']), 12)
             self.assertEqual(inventory['translations'], 105)
 
+    def test_grouped_skill_requires_registration_and_unique_id(self):
+        checker = load(ROOT / 'scripts/check_plugin.py', 'plugin_check_grouped')
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)/'plugin'
+            shutil.copytree(PLUGIN, target)
+            manifest = target/'.claude-plugin/plugin.json'
+            original = json.loads(manifest.read_text(encoding='utf-8'))
+            manifest.write_text(json.dumps({**original, 'skills': []}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Unregistered skill files'):
+                checker.check(target)
+            manifest.write_text(json.dumps(original), encoding='utf-8')
+            shutil.copytree(target/'skills/esl/esl-gem5', target/'skills/esl-gem5')
+            with self.assertRaisesRegex(ValueError, 'Duplicate skill ID esl-gem5'):
+                checker.check(target)
+
     def test_stale_missing_and_duplicate_translations_are_rejected(self):
         checker = load(ROOT / 'scripts/check_plugin.py', 'plugin_check_translation_failures')
         with tempfile.TemporaryDirectory() as tmp:

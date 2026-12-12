@@ -5,7 +5,7 @@ description: "Extend gem5 SimObjects and trace timing retries, Ruby/Garnet wirin
 
 [中文](SKILL.md) | English
 
-Follow the [language](../../references/language.md), [evidence](../../references/evidence-policy.en.md) and [project](../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
+Follow the [language](../../../references/language.md), [evidence](../../../references/evidence-policy.en.md) and [project](../../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
 
 # gem5 development and diagnosis
 

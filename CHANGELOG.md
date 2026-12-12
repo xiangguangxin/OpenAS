@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Group the six ESL skills under `skills/esl/` and resolve manifest-declared groups in discovery, installation, validation and workflows. Keep skill IDs and client commands stable.
+
 - Add six opt-in bilingual ESL skills for model scoping, SystemC/TLM, gem5, interconnects, RTL event correlation and performance experiments.
 - Include a read-only Python CSV comparator and a synthetic shared-output arbitration example. Default routing stays unchanged.
 

@@ -17,6 +17,9 @@ PLUGIN = Path(__file__).resolve().parents[1]
 _SUPPORT_SPEC = importlib.util.spec_from_file_location('installer_support', PLUGIN/'skills/project-memory/scripts/runtime_support.py')
 support = importlib.util.module_from_spec(_SUPPORT_SPEC)
 _SUPPORT_SPEC.loader.exec_module(support)
+_POLICY_SPEC = importlib.util.spec_from_file_location('installer_policy', PLUGIN/'workflows/workflow_policy.py')
+policy = importlib.util.module_from_spec(_POLICY_SPEC)
+_POLICY_SPEC.loader.exec_module(policy)
 
 
 def files(root):
@@ -47,14 +50,15 @@ def target(project):
 def payload(plugin=PLUGIN):
     data = {'openas/'+p: b for p, b in files(plugin).items()}
     names = []
-    for skill in sorted((plugin/'skills').glob('*/SKILL.md')):
+    for skill_id, skill in policy.skill_entries(plugin).items():
         header = skill.read_text(encoding='utf-8').split('---', 2)[1]
-        name = 'openas-'+skill.parent.name
+        name = 'openas-'+skill_id
+        relative_path = skill.relative_to(plugin).as_posix()
         names.append(name)
         header = re.sub(r'^name:.*$', 'name: '+name, header, flags=re.M)
         wrapper = ('---'+header+'---\n\n'
-                   'Read and follow the complete [OpenAS method](../../openas/skills/'
-                   + skill.parent.name+'/SKILL.md) before executing this task. Resolve all of that '
+                   f'Read and follow the complete [OpenAS method](../../openas/{relative_path}) '
+                   'before executing this task. Resolve all of that '
                    'method\'s relative resources from its original bundled location. '
                    'Use only tools actually available and actions authorized for the current task.\n')
         data['skills/'+name+'/SKILL.md'] = wrapper.encode('utf-8')

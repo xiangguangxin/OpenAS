@@ -5,7 +5,7 @@ description: "Implement or review SystemC TLM-2.0 transport, payload lifetime, L
 
 [中文](SKILL.md) | English
 
-Follow the [language](../../references/language.md), [evidence](../../references/evidence-policy.en.md) and [project](../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
+Follow the [language](../../../references/language.md), [evidence](../../../references/evidence-policy.en.md) and [project](../../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
 
 # SystemC transaction modeling
 

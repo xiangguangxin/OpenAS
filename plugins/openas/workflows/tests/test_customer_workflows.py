@@ -160,9 +160,14 @@ class CustomerWorkflowTests(unittest.TestCase):
         result = installer.install(self.workspace)
         self.assertEqual(len(result['skills']), 78)
         self.assertIn('openas-esl-modeling', result['skills'])
-        esl = self.workspace/'.agents/openas/skills/esl-rtl-correlation'
+        esl = self.workspace/'.agents/openas/skills/esl/esl-rtl-correlation'
         self.assertTrue((esl/'scripts/compare_trace.py').is_file())
         self.assertTrue((esl/'examples/model.csv').is_file())
+        grouped_wrapper = self.workspace/'.agents/skills/openas-esl-rtl-correlation/SKILL.md'
+        self.assertIn('name: openas-esl-rtl-correlation', grouped_wrapper.read_text(encoding='utf-8'))
+        link = '../../openas/skills/esl/esl-rtl-correlation/SKILL.md'
+        self.assertIn(f']({link})', grouped_wrapper.read_text(encoding='utf-8'))
+        self.assertEqual((grouped_wrapper.parent/link).resolve(), (esl/'SKILL.md').resolve())
         wrapper = self.workspace/'.agents/skills/openas-bug-fix/SKILL.md'
         self.assertIn('name: openas-bug-fix', wrapper.read_text())
         self.assertTrue((wrapper.parent/'../../openas/skills/bug-fix/SKILL.md').resolve().is_file())

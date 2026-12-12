@@ -5,7 +5,7 @@ description: "Correlate RTL and ESL event traces by cycle to locate the earliest
 
 [中文](SKILL.md) | English
 
-Follow the [language](../../references/language.md), [evidence](../../references/evidence-policy.en.md) and [project](../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
+Follow the [language](../../../references/language.md), [evidence](../../../references/evidence-policy.en.md) and [project](../../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
 
 # Correlate RTL and model events
 

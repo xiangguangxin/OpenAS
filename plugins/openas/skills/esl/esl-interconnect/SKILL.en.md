@@ -5,7 +5,7 @@ description: "Model AXI, DMA and NoC contention, round-robin arbitration, FIFOs,
 
 [中文](SKILL.md) | English
 
-Follow the [language](../../references/language.md), [evidence](../../references/evidence-policy.en.md) and [project](../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
+Follow the [language](../../../references/language.md), [evidence](../../../references/evidence-policy.en.md) and [project](../../../references/project-context.en.md) policies. Stay within authorization and keep read-only requests analytical.
 
 # Interconnect contention and flow control
 

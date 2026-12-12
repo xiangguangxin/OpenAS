@@ -5,7 +5,7 @@ description: "评估 CPU、NPU 和存储层次的仿真性能，计算吞吐、�
 
 中文 | [English](SKILL.en.md)
 
-遵循[语言约定](../../references/language.md)、[证据规则](../../references/evidence-policy.md)和[项目约束](../../references/project-context.md)。在已授权范围内工作，只读任务只交付分析。
+遵循[语言约定](../../../references/language.md)、[证据规则](../../../references/evidence-policy.md)和[项目约束](../../../references/project-context.md)。在已授权范围内工作，只读任务只交付分析。
 
 # ESL 性能分析与架构探索
 

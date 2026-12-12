@@ -5,7 +5,7 @@ description: "从硬件规格或 RTL 提取电子系统级（ESL）模型边界�
 
 中文 | [English](SKILL.en.md)
 
-遵循[语言约定](../../references/language.md)、[证据规则](../../references/evidence-policy.md)和[项目约束](../../references/project-context.md)。在已授权范围内工作，只读任务只交付分析。
+遵循[语言约定](../../../references/language.md)、[证据规则](../../../references/evidence-policy.md)和[项目约束](../../../references/project-context.md)。在已授权范围内工作，只读任务只交付分析。
 
 # ESL 建模入口
 

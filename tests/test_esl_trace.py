@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 SCRIPT = (Path(__file__).resolve().parents[1] / 'plugins/openas/skills'
-          / 'esl-rtl-correlation/scripts/compare_trace.py')
+          / 'esl/esl-rtl-correlation/scripts/compare_trace.py')
 HEADER = 'cycle,txn,event,value\n'
 
 

@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -183,6 +184,26 @@ class RunnerTests(unittest.TestCase):
                     self.assertIn(body, prompts[-1])
             self.assertNotIn('fixture-policy-v1', prompts[-1])
             self.assertEqual(len(prompts), 2)
+
+    def test_grouped_skill_is_injected_and_audited_by_id(self):
+        task = {**TASK, 'task_kind': 'feature', 'rigor': 'light', 'risk_factors': [],
+                'capabilities': ['esl-gem5'], 'acceptance_checks': [[0]]}
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = self.runner(tmp, task)
+            method = h.ROOT/'skills/esl/esl-gem5/SKILL.md'
+
+            def client(argv, cwd, timeout, stdout, stderr, stdin=None):
+                self.assertIn(str(method), stdin)
+                self.assertIn(method.read_text(encoding='utf-8'), stdin)
+                Path(argv[argv.index('-o')+1]).write_text(json.dumps(result('complete')))
+                return 0
+
+            with patch.object(h, 'execute', side_effect=client), patch.object(
+                    runner.activity, 'record', wraps=runner.activity.record) as record:
+                runner.call('developer', 'light-implementation', 'fixture request', {'complete'})
+            record.assert_any_call('skill.loaded', phase='light-implementation', invocation='1',
+                                   skill='esl-gem5', sha256=hashlib.sha256(method.read_bytes()).hexdigest(),
+                                   meaning='injected_into_prompt')
 
     def test_missing_shared_policy_stops_before_client_execution(self):
         with tempfile.TemporaryDirectory() as tmp:
