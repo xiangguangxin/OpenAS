@@ -42,12 +42,13 @@ class PluginTests(unittest.TestCase):
             target = Path(tmp)/'plugin'
             shutil.copytree(PLUGIN, target)
             inventory = checker.check(target)
-            self.assertEqual(len(inventory['skills']), 78)
+            self.assertEqual(len(inventory['skills']), 80)
             self.assertTrue({'pr-review-feedback', 'release-management',
                              'coverage-analysis', 'skill-maintenance', 'agent-evaluation',
-                             'artifact-verification', 'browser-goal-executor'}.issubset(inventory['skills']))
+                             'artifact-verification', 'browser-goal-executor',
+                             'humanizer', 'humanizer-zh'}.issubset(inventory['skills']))
             self.assertEqual(len(inventory['agents']), 12)
-            self.assertEqual(inventory['translations'], 105)
+            self.assertEqual(inventory['translations'], 107)
 
     def test_grouped_skill_requires_registration_and_unique_id(self):
         checker = load(ROOT / 'scripts/check_plugin.py', 'plugin_check_grouped')

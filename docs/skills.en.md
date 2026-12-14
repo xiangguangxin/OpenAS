@@ -2,7 +2,7 @@
 
 [中文技能地图](../README.md#技能地图) | [English guide](../README.md#english)
 
-All 78 skills keep the same IDs and `/openas:<id>` commands. Chinese discovery entries link their English companions. REA retains its upstream English entry. Follow the [language policy](../plugins/openas/references/language.md); choose only relevant methods and retain authorization boundaries.
+All 80 skills keep the same IDs and `/openas:<id>` commands. Chinese discovery entries link their English companions. REA retains its upstream English entry. Follow the [language policy](../plugins/openas/references/language.md); choose only relevant methods and retain authorization boundaries.
 
 | Skill | When to use it |
 | --- | --- |
@@ -44,6 +44,8 @@ All 78 skills keep the same IDs and `/openas:<id>` commands. Chinese discovery e
 | [github-skill-discovery](../plugins/openas/skills/github-skill-discovery/SKILL.en.md) | Find and assess GitHub Agent Skills, review content, dependencies, licensing, and host compatibility, and install, adapt, or synthesize them within task authorization. |
 | [grilling](../plugins/openas/skills/grilling/SKILL.en.md) | Use explicit interviews or design pressure testing to clarify major tradeoffs; do not turn ordinary reviews or clear implementation requests into interviews. |
 | [gui-goal-executor](../plugins/openas/skills/gui-goal-executor/SKILL.en.md) | Execute authorized Windows/macOS desktop goals with bounded observe–plan–act–verify loops, state tracking, dynamic replanning, recovery and acceptance checks using computer-use + connected MCP. |
+| [humanizer](../plugins/openas/skills/writing/humanizer/SKILL.en.md) | Polish an existing English draft for natural prose while preserving facts, technical terms, and voice. |
+| [humanizer-zh](../plugins/openas/skills/writing/humanizer-zh/SKILL.en.md) | Polish an existing Chinese draft and reduce formulaic wording while preserving facts, uncertainty, and register. |
 | [incident-response](../plugins/openas/skills/incident-response/SKILL.en.md) | Contain and recover an active service or environment incident, preserve evidence, and verify recovery; hand deeper causal investigation to debugging. |
 | [integration-testing](../plugins/openas/skills/integration-testing/SKILL.en.md) | Build or investigate tests across module, database, or service boundaries with explicit real dependencies, isolated fixtures, cleanup, and behavioral evidence. |
 | [interaction-design](../plugins/openas/skills/interaction-design/SKILL.en.md) | Translate confirmed requirements into user flows, information architecture, interface states, and implementable interaction specifications without expanding product scope. |

@@ -158,7 +158,7 @@ class CustomerWorkflowTests(unittest.TestCase):
 
     def test_installer_preserves_resources_and_refuses_local_edit_overwrite(self):
         result = installer.install(self.workspace)
-        self.assertEqual(len(result['skills']), 78)
+        self.assertEqual(len(result['skills']), 80)
         self.assertIn('openas-esl-modeling', result['skills'])
         esl = self.workspace/'.agents/openas/skills/esl/esl-rtl-correlation'
         self.assertTrue((esl/'scripts/compare_trace.py').is_file())
@@ -171,6 +171,14 @@ class CustomerWorkflowTests(unittest.TestCase):
         wrapper = self.workspace/'.agents/skills/openas-bug-fix/SKILL.md'
         self.assertIn('name: openas-bug-fix', wrapper.read_text())
         self.assertTrue((wrapper.parent/'../../openas/skills/bug-fix/SKILL.md').resolve().is_file())
+        for name, reference in (('humanizer', 'english-patterns.md'), ('humanizer-zh', 'chinese-patterns.md')):
+            with self.subTest(writing_skill=name):
+                entry = self.workspace/'.agents/skills'/f'openas-{name}'/'SKILL.md'
+                link = f'../../openas/skills/writing/{name}/SKILL.md'
+                self.assertIn(f']({link})', entry.read_text(encoding='utf-8'))
+                bundled = (entry.parent/link).resolve()
+                self.assertTrue(bundled.is_file())
+                self.assertTrue((bundled.parent/'references'/reference).is_file())
         self.assertTrue(installer.install(self.workspace, 'check')['source_matches'])
         installer.install(self.workspace, 'update')
         wrapper.write_text('local edits')

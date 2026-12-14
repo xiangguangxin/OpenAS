@@ -341,6 +341,18 @@
       "activation": "conditional",
       "when": "目标驱动的 Windows/macOS GUI Agent：在 Claude Code 或 Codex 中协调 computer-use Skill 与已连接的桌面 MCP，持续观察、规划、操作、验证、恢复，直到满足验收条件或安全停止。 / Goal-driven desktop GUI agent for Claude Code and Codex."
     },
+    "humanizer": {
+      "owner": "tech-writer",
+      "category": "documents",
+      "activation": "specialized",
+      "when": "润色已有英文 README、邮件、报告和文章，减少模板感、营销腔和空话，保留事实、语气与技术术语。 / Polish an existing English draft when asked to humanize it, make it sound natural, or remove AI-sounding phrasing."
+    },
+    "humanizer-zh": {
+      "owner": "tech-writer",
+      "category": "documents",
+      "activation": "specialized",
+      "when": "润色已有中文周报、客户邮件、技术说明和文章。用于去 AI 味、减少翻译腔和套话，保留事实、确定程度和作者语气。 / Polish an existing Chinese draft while preserving its claims, uncertainty, and register."
+    },
     "incident-response": {
       "owner": "it",
       "category": "operations",
@@ -631,6 +643,12 @@
     ],
     "esl-performance": [
       "esl-performance"
+    ],
+    "humanizer": [
+      "humanizer"
+    ],
+    "humanizer-zh": [
+      "humanizer-zh"
     ]
   }
 }

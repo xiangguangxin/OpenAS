@@ -37,7 +37,8 @@ class RoutingTests(unittest.TestCase):
                    'spec': 'spec-driven-development', 'research': 'technical-research',
                    'security-audit': 'security-review', 'react': 'react-composition',
                    'animation': 'interaction-design', 'video': 'remotion-render',
-                   'neon': 'neon-postgres', 'azure-messaging': 'azure-messaging'}
+                   'neon': 'neon-postgres', 'azure-messaging': 'azure-messaging',
+                   'humanizer': 'humanizer', 'humanizer-zh': 'humanizer-zh'}
         baseline = policy.plan(profile())
         for capability, skill in choices.items():
             result = policy.plan(profile(capabilities=[capability]))
@@ -49,6 +50,14 @@ class RoutingTests(unittest.TestCase):
                 self.assertEqual(result['workflow'], baseline['workflow'])
         self.assertNotIn('neon-postgres', baseline['skills'])
         self.assertNotIn('remotion-render', baseline['skills'])
+        writing_skills = {'humanizer', 'humanizer-zh'}
+        documentation = profile('documentation', carrier='markdown')
+        default_skills = policy.plan(documentation)['skills']
+        self.assertTrue(writing_skills.isdisjoint(default_skills))
+        for name in sorted(writing_skills):
+            with self.subTest(writing_skill=name):
+                selected = policy.plan({**documentation, 'capabilities': [name]})
+                self.assertEqual(selected['skills'], default_skills + [name])
 
     def test_esl_skills_are_individually_opt_in_and_composable(self):
         names = ['esl-modeling', 'esl-systemc-tlm', 'esl-gem5', 'esl-interconnect',

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the writing skill group with opt-in English and Chinese Humanizer adaptations, pinned MIT provenance, and protected technical details during copy edits.
+
 - Group the six ESL skills under `skills/esl/` and resolve manifest-declared groups in discovery, installation, validation and workflows. Keep skill IDs and client commands stable.
 
 - Add six opt-in bilingual ESL skills for model scoping, SystemC/TLM, gem5, interconnects, RTL event correlation and performance experiments.
