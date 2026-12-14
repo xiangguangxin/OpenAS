@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-14",
+  "method": "Independently written workflows and synthetic examples based on the pinned methods. Upstream license texts are preserved.",
+  "sources": [
+    {
+      "repository": "blader/humanizer",
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "license": "MIT",
+      "adopted": [
+        "Reader-first editing, author voice and retention of claims and quotations.",
+        "English checks for staging, repetitive rhythm, unsupported impact, formatting and chat residue."
+      ],
+      "mapping": [
+        "humanizer/SKILL.md",
+        "humanizer/SKILL.en.md",
+        "humanizer/references/english-patterns.md"
+      ],
+      "notice": "licenses/blader-humanizer-MIT.txt",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "git_blob_sha": "70deea4acbd089883488d89783b8711114485689",
+          "url": "https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/SKILL.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "625297fb778f32eb39d3a5b97e3e3b611b7304d6",
+          "url": "https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/LICENSE"
+        }
+      ]
+    },
+    {
+      "repository": "op7418/Humanizer-zh",
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "license": "MIT",
+      "adopted": [
+        "Preservation of uncertainty, authorization-aware file edits and checks of protected Markdown.",
+        "Chinese checks for translationese, stacked modifiers, empty openings and closers, and formulaic wording."
+      ],
+      "mapping": [
+        "humanizer-zh/SKILL.md",
+        "humanizer-zh/SKILL.en.md",
+        "humanizer-zh/references/chinese-patterns.md"
+      ],
+      "notice": "licenses/op7418-humanizer-zh-MIT.txt",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "git_blob_sha": "ef07b54da21a41d4a7e4fe0b0afb928f597eb684",
+          "url": "https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md"
+        },
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "e43848adc64286ff652e9be646e18ae0606162c7",
+          "url": "https://github.com/op7418/Humanizer-zh/blob/f4518a8eab97b8bfebc66a89d34320a89bef6930/LICENSE"
+        }
+      ]
+    }
+  ]
+}

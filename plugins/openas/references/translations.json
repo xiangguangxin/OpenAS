@@ -4,8 +4,8 @@
     {
       "source": "README.md",
       "target": "README.en.md",
-      "source_sha256": "fa7dfe9258fe292c36b46913165cd28f9fab4b690c800c83fbfaac36f0bd677b",
-      "target_sha256": "2454b7741197c4abbba7209e4ea6dda5d7599a3433861487638208aa8bb519fb"
+      "source_sha256": "8e9e5511f0420fc4c35594c2b48bb3f72cf9a70ef73af0fc19216badfaa0a3c1",
+      "target_sha256": "e1a6fe38e4f357897bb713999d97906c0e31b9119000cd6b906184cf4dd1d857"
     },
     {
       "source": "agents/cto.md",
@@ -630,6 +630,18 @@
       "target": "skills/esl/esl-systemc-tlm/SKILL.en.md",
       "source_sha256": "a9eac8cd324d7ff5dcb87ab21502528ea5928e87b92d012878b6dfd85d0ecd42",
       "target_sha256": "dbc7f3324fbab904fcb03ad50276bea7915f7d4f26bf82f9595b66a57a596f49"
+    },
+    {
+      "source": "skills/writing/humanizer/SKILL.md",
+      "target": "skills/writing/humanizer/SKILL.en.md",
+      "source_sha256": "38400c7fb1ed29b299f6828617b22f194f5637b9551ea5e1d0b3bb8ab6fd46e0",
+      "target_sha256": "8ea3788b76a0de33a4479e600b0514628403e9f432ee31e51a2c107fdb1c0dd5"
+    },
+    {
+      "source": "skills/writing/humanizer-zh/SKILL.md",
+      "target": "skills/writing/humanizer-zh/SKILL.en.md",
+      "source_sha256": "de3a25f981ddd0abd79fe64eca8ae4aeed0fab9c88356cbcb5da3adadcae8b9e",
+      "target_sha256": "5aca3609cd72ce5c328aba57302d7ee0d3b48252fd19a5b9aaa2dc7852d3afcf"
     }
   ]
 }

@@ -10,7 +10,7 @@
 
 [![CI](https://github.com/xiangguangxin/OpenAS/actions/workflows/ci.yml/badge.svg)](https://github.com/xiangguangxin/OpenAS/actions/workflows/ci.yml)
 [![Agents](https://img.shields.io/badge/Agents-12-2563eb)](plugins/openas/agents)
-[![Skills](https://img.shields.io/badge/Skills-78-7c3aed)](plugins/openas/skills)
+[![Skills](https://img.shields.io/badge/Skills-80-7c3aed)](plugins/openas/skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669)](LICENSE)
 
 **简体中文** · [English](#english)
@@ -21,7 +21,7 @@
 
 OpenAS 是面向 **Claude Code / Codex** 的可组合 Agent 与 Skill 工具集。它把需求澄清、决策、开发、调试、评审和验收组织成可复用的方法，帮助你在已有项目中按任务选择技能，并保留可追溯的交付证据。
 
-**12 个角色 · 78 个技能 · 按需组合 · 中英文共用同一套技能。** 独立桌面/浏览器执行引擎由 [Praxis](https://github.com/xiangguangxin/Praxis) 维护；OpenAS 提供工程方法、角色、技能与可选工作流。
+**12 个角色 · 80 个技能 · 按需组合 · 中英文共用同一套技能。** 独立桌面/浏览器执行引擎由 [Praxis](https://github.com/xiangguangxin/Praxis) 维护；OpenAS 提供工程方法、角色、技能与可选工作流。
 
 <a id="安装与集成"></a>
 <a id="运行方式"></a>
@@ -106,6 +106,7 @@ python3 plugins/openas/integrations/codex_skills.py check --project /path/to/you
 | 理解代码或评估重构影响 | [codebase-analysis](plugins/openas/skills/codebase-analysis/SKILL.md) · [change-impact-analysis](plugins/openas/skills/change-impact-analysis/SKILL.md) | 真实入口、调用链、影响与兼容风险 |
 | 调研技术、比较可行方案 | [technical-research](plugins/openas/skills/technical-research/SKILL.md) · [technology-selection](plugins/openas/skills/technology-selection/SKILL.md) | 有来源的结论、取舍与未解问题 |
 | 评审代码、核对最终交付 | [requesting-code-review](plugins/openas/skills/requesting-code-review/SKILL.md) · [acceptance-tracking](plugins/openas/skills/acceptance-tracking/SKILL.md) | 可复核的问题与逐项验收状态 |
+| 润色已有周报、邮件或技术文档 | [humanizer-zh](plugins/openas/skills/writing/humanizer-zh/SKILL.md) · [humanizer](plugins/openas/skills/writing/humanizer/SKILL.md) | 中文或英文改写稿，保留事实、术语和作者语气 |
 | 写文档、交接或保留经验 | [project-documentation](plugins/openas/skills/project-documentation/SKILL.md) · [context-handoff](plugins/openas/skills/context-handoff/SKILL.md) · [project-memory](plugins/openas/skills/project-memory/SKILL.md) | 可信文档、当前现场或可复用知识 |
 
 [查看全部技能](plugins/openas/skills) · [完整英文索引](docs/skills.en.md) · [新增方法与来源](docs/skill-methods.md)
@@ -198,7 +199,7 @@ node plugins/openas/workflows/tests/agent-team.test.mjs
 
 </div>
 
-OpenAS provides **12 roles and 78 composable skills for Claude Code and Codex**. Choose methods for requirements, decisions, implementation, debugging, review, and acceptance within your existing project, retaining evidence for delivered results. Chinese and English use the same skill IDs. The standalone desktop/browser engine is maintained in [Praxis](https://github.com/xiangguangxin/Praxis).
+OpenAS provides **12 roles and 80 composable skills for Claude Code and Codex**. Choose methods for requirements, decisions, implementation, debugging, review, and acceptance within your existing project, retaining evidence for delivered results. Chinese and English use the same skill IDs. The standalone desktop/browser engine is maintained in [Praxis](https://github.com/xiangguangxin/Praxis).
 
 <a id="setup-and-integrations"></a>
 <a id="execution-modes"></a>
@@ -265,6 +266,7 @@ Use generic IDs below with your client's prefix. Load only methods needed now.
 | Understand code or assess refactoring | [codebase-analysis](plugins/openas/skills/codebase-analysis/SKILL.en.md) · [change-impact-analysis](plugins/openas/skills/change-impact-analysis/SKILL.en.md) | Actual paths, dependencies, impact, compatibility risks |
 | Research and compare technologies | [technical-research](plugins/openas/skills/technical-research/SKILL.en.md) · [technology-selection](plugins/openas/skills/technology-selection/SKILL.en.md) | Sourced findings, tradeoffs, unknowns |
 | Review code and verify delivery | [requesting-code-review](plugins/openas/skills/requesting-code-review/SKILL.en.md) · [acceptance-tracking](plugins/openas/skills/acceptance-tracking/SKILL.en.md) | Review findings and criterion-level acceptance |
+| Polish an existing report, email, or technical document | [humanizer](plugins/openas/skills/writing/humanizer/SKILL.en.md) · [humanizer-zh](plugins/openas/skills/writing/humanizer-zh/SKILL.en.md) | Revised English or Chinese copy with facts, terms, and voice intact |
 | Document, hand off, or retain knowledge | [project-documentation](plugins/openas/skills/project-documentation/SKILL.en.md) · [context-handoff](plugins/openas/skills/context-handoff/SKILL.en.md) · [project-memory](plugins/openas/skills/project-memory/SKILL.en.md) | Grounded documentation, current state, reusable knowledge |
 
 [Full skill catalog](docs/skills.en.md) · [Method integration and sources](docs/skill-methods.md)
